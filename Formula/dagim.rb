@@ -1,8 +1,8 @@
 class Dagim < Formula
   desc "Terminal editor for small, single-file DAGs"
   homepage "https://github.com/tunesmith/dagim"
-  url "https://github.com/tunesmith/dagim/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "b4ddcb053037d51b1375e924546baa7bf0f3aed9a116ee99100deb54a9129154"
+  url "https://github.com/tunesmith/dagim/archive/refs/tags/v1.6.2.tar.gz"
+  sha256 "0099f08019dd6f6fd274dc7b23641944545fe97954faf892c44317347a8e513e"
   license "GPL-3.0-or-later"
 
   depends_on "go" => :build
