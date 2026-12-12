@@ -1,8 +1,8 @@
 class Cludia < Formula
   desc "Local, file-first workbench for explicit arguments"
   homepage "https://github.com/tunesmith/cludia"
-  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "bcb387b85284a9ef4d1392d6c4a785cd30b83d2f294c3a5d623a9c3006a85350"
+  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "9e708ab6c2e83f5c8dd6c38e0417c691804933c8a8aa36711da968ad58ccbe37"
   license "GPL-3.0-or-later"
 
   depends_on "go" => :build
