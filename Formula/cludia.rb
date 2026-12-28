@@ -1,8 +1,8 @@
 class Cludia < Formula
   desc "Local, file-first workbench for explicit arguments"
   homepage "https://github.com/tunesmith/cludia"
-  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "9e708ab6c2e83f5c8dd6c38e0417c691804933c8a8aa36711da968ad58ccbe37"
+  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "fffb7f33830d11c005433fd515a370e57f83ee88ed677d4c38068ee060769deb"
   license "GPL-3.0-or-later"
 
   depends_on "go" => :build
@@ -28,6 +28,11 @@ class Cludia < Formula
     system bin/"cludia", "derive", "case.arg",
            "--source", "P1", "--source", "P2",
            "--target-text", "Both premises support this finding."
+
+    graph = JSON.parse(shell_output("#{bin}/cludia list --json case.arg"))
+    assert_equal 3, graph.fetch("schema_version")
+    refute graph.key?("direct_supports")
+    assert_equal 1, graph.fetch("junctors").length
 
     evaluation = shell_output("#{bin}/cludia evaluate --json case.arg")
     assert_match '"schema_version": 1', evaluation
