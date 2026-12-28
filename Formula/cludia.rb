@@ -1,8 +1,8 @@
 class Cludia < Formula
   desc "Local, file-first workbench for explicit arguments"
   homepage "https://github.com/tunesmith/cludia"
-  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "fffb7f33830d11c005433fd515a370e57f83ee88ed677d4c38068ee060769deb"
+  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "dae907255dcda65ddbb24c956559ba202ab4c6133b444c8187a4b263123656df"
   license "GPL-3.0-or-later"
 
   depends_on "go" => :build
@@ -17,8 +17,8 @@ class Cludia < Formula
     assert_match "cludia v#{version}", shell_output("#{bin}/cludia --version")
 
     system bin/"cludia", "init", "case.arg",
-           "--title", "Formula Test", "--text", "First premise."
-    system bin/"cludia", "add", "case.arg", "--text", "Second premise."
+           "--title", "Formula Test", "--text", "The archive holds four letters."
+    system bin/"cludia", "add", "case.arg", "--text", "The archive holds two maps."
 
     validation = shell_output("#{bin}/cludia validate --json case.arg")
     assert_match '"schema_version": 2', validation
@@ -27,12 +27,17 @@ class Cludia < Formula
 
     system bin/"cludia", "derive", "case.arg",
            "--source", "P1", "--source", "P2",
-           "--target-text", "Both premises support this finding."
+           "--target-text", "The archive holds both letters and maps."
+    system bin/"cludia", "derive", "case.arg",
+           "--source", "P1", "--allow-single-source",
+           "--target-text", "The archive holds at least three letters."
 
     graph = JSON.parse(shell_output("#{bin}/cludia list --json case.arg"))
     assert_equal 3, graph.fetch("schema_version")
     refute graph.key?("direct_supports")
-    assert_equal 1, graph.fetch("junctors").length
+    assert_equal 2, graph.fetch("junctors").length
+    assert_equal ["P1"], graph.fetch("junctors").last.fetch("sources")
+    assert_equal "J2", graph.fetch("junctors").last.fetch("id")
 
     evaluation = shell_output("#{bin}/cludia evaluate --json case.arg")
     assert_match '"schema_version": 1', evaluation
