@@ -1,8 +1,8 @@
 class Cludia < Formula
   desc "Local, file-first workbench for explicit arguments"
   homepage "https://github.com/tunesmith/cludia"
-  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "ac1d7b79747d48d2d180e74482be0f1c7c55cdd8aeac1c839fd88719922fd4c2"
+  url "https://github.com/tunesmith/cludia/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "d5c388a348b3254416616b9372c14f5128085129ab98a1a6b2ce2927508669d2"
   license "GPL-3.0-or-later"
 
   depends_on "go" => :build
@@ -39,11 +39,12 @@ class Cludia < Formula
     assert_equal ["P1"], graph.fetch("junctors").last.fetch("sources")
     assert_equal "J2", graph.fetch("junctors").last.fetch("id")
 
-    evaluation = shell_output("#{bin}/cludia evaluate --json case.arg")
-    assert_match '"schema_version": 1', evaluation
-    assert_match '"mode": "grounded"', evaluation
-    assert_match '"id": "L1"', evaluation
-    assert_match '"effective_truth": "T"', evaluation
+    evaluation = JSON.parse(shell_output("#{bin}/cludia evaluate --json case.arg")).fetch("evaluation")
+    assert_equal 2, evaluation.fetch("schema_version")
+    assert_equal "grounded", evaluation.fetch("mode")
+    lemma = evaluation.fetch("statements").find { |statement| statement.fetch("id") == "L1" }
+    assert_equal "T", lemma.fetch("effective_truth")
+    assert_equal "independent", evaluation.fetch("junctors").first.fetch("status")
 
     system bin/"cludia", "undercut", "case.arg", "J2", "--text", "The inventory is outdated."
     system bin/"cludia", "add", "case.arg", "--text", "The archive has since moved."
